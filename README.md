@@ -2,7 +2,7 @@
 
 [![make.fun](https://make.fun/badge/best-stealth-game-20261216-1200.svg)](https://make.fun/c/best-stealth-game-20261216-1200)
 [![rank](https://make.fun/badge/best-stealth-game-20261216-1200/Abkhas/stealth-vm2-20261216/rank.svg)](https://make.fun/c/best-stealth-game-20261216-1200)
-[![reward](https://make.fun/badge/best-stealth-game-20261216-20261216/reward.svg)](https://make.fun/c/best-stealth-game-20261216-1200)
+[![reward](https://make.fun/badge/best-stealth-game-20261216-1200/Abkhas/stealth-vm2-20261216/reward.svg)](https://make.fun/c/best-stealth-game-20261216-1200)
 
 A top-down stealth game in a noon glasshouse, on its own engine: 8 rounds,
 34 named wardens whose rounds you can learn, vision cones clipped by planter
