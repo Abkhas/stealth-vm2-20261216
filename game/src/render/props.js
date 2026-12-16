@@ -15,12 +15,12 @@ SL.drawProps = function (ctx, g) {
   // Shade vault (seal) and exit gate.
   const v = L.vault;
   ctx.fillStyle = "#14524e"; ctx.beginPath(); ctx.roundRect(v.x, v.y, v.w, v.h, 7); ctx.fill();
-  SL.text(ctx, "SEAL", v.x + v.w / 2, v.y + 21, 14, "#fff8e2", true, "center");
-  SL.text(ctx, SL.money(g.player.sealed), v.x + v.w / 2, v.y + 39, 13, "#ffd75e", true, "center");
+  SL.text(ctx, "SEAL", v.x + v.w / 2, v.y + 22, 16, "#fff8e2", true, "center");
+  SL.text(ctx, SL.money(g.player.sealed), v.x + v.w / 2, v.y + 41, 14, "#ffd75e", true, "center");
   const e = L.exit, open = SL.gateOpen(g);
   ctx.fillStyle = open ? "#2e6b34" : "#8a7a52";
   ctx.beginPath(); ctx.roundRect(e.x, e.y, e.w, e.h, 7); ctx.fill();
-  SL.text(ctx, open ? "EXIT" : "LOCKED", e.x + e.w / 2, e.y + 25, 13, "#fff8e2", true, "center");
+  SL.text(ctx, open ? "EXIT" : "LOCKED", e.x + e.w / 2, e.y + 26, open ? 16 : 13, "#fff8e2", true, "center");
   SL.text(ctx, open ? "slip out" : g.level.def.pods + " pods", e.x + e.w / 2, e.y + 43, 11, "#fff8e2", false, "center");
   for (const pod of L.pods) {
     if (pod.taken) continue;

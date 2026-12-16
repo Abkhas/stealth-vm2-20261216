@@ -11,14 +11,14 @@ SL.drawFooter = function (ctx, g) {
     if (g.tools.active === i) SL.text(ctx, "ACTIVE", x + 148, y + 37, 10.5, SL.THEME.green, true, "right");
   });
   SL.panel(ctx, 528, y, 224, 44, SL.THEME.panel);
-  SL.text(ctx, "HANDS", 540, y + 17, 11, "#8a7a52", true);
-  SL.text(ctx, SL.lightLabel(g.player.exposure), 740, y + 17, 12, SL.THEME.teal, true, "right");
-  SL.text(ctx, "WASD walk · Shift sneak · E take/seal/exit", 540, y + 33, 11.5, "#3d4a34", false);
-  SL.text(ctx, "Space spend shade · " + SL.glintLabel(g.player), 540, y + 45, 11.5, "#3d4a34", false);
+  SL.text(ctx, "HANDS", 540, y + 15, 11, "#8a7a52", true);
+  SL.text(ctx, SL.lightLabel(g.player.exposure), 740, y + 15, 12, SL.THEME.teal, true, "right");
+  SL.text(ctx, "WASD walk · Shift sneak · E take/seal/exit", 540, y + 30, 12.5, "#3d4a34", true);
+  SL.text(ctx, "Space spend shade · " + SL.glintLabel(g.player), 540, y + 43, 12.5, "#3d4a34", false);
   SL.panel(ctx, 764, y, 244, 44, "#fdf3cf");
   SL.text(ctx, SL.TOOLS[g.tools.active].name, 776, y + 19, 14.5, SL.THEME.ink, true);
   SL.text(ctx, SL.TOOLS[g.tools.active].desc, 776, y + 37, 11, "#5b6b4a", false);
-  SL.text(ctx, SL.decisionLine(g), 16, 631, 13.5, SL.THEME.ink, true);
+  SL.text(ctx, SL.decisionLine(g), 16, 632, 16.5, SL.THEME.ink, true);
   SL.text(ctx, "P pause · R restart · L rounds", 1008, 631, 12, "#8a7a52", false, "right");
 };
 SL.drawOverlay = function (ctx, g) {

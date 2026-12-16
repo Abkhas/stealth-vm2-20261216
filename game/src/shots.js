@@ -11,7 +11,7 @@ SL.stageShot = function (n) {
     p.shadeBank = 6.5; p.moving = true; p.exposure = 0;
     g.tools.counts = [2, 1, 1]; g.tools.active = 0;
     const mara = g.wardens[0];
-    mara.x = 300; mara.y = 250; mara.angle = 0.55; mara.suspicion = 45;
+    mara.x = 278; mara.y = 230; mara.angle = 0.7; mara.suspicion = 45;
     mara.state = "SEARCHING"; mara.lastSeen = { x: p.x, y: p.y };
     mara.speech = "Who's by the orchids?"; mara.speechT = 9;
     g.nearMiss = mara; g.nearMissT = 9;
@@ -19,7 +19,7 @@ SL.stageShot = function (n) {
     g.wardens[2].x = 140; g.wardens[2].y = 405; g.wardens[2].angle = -0.4;
     g.wardens[3].x = 600; g.wardens[3].y = 405; g.wardens[3].angle = 3.0;
     g.wardens[4].x = 368; g.wardens[4].y = 120; g.wardens[4].angle = 1.4;
-    SL.addFloater(g, 332, 264, "NEAR MISS — in the shade", "#a33b2e");
+    SL.addFloater(g, 468, 302, "NEAR MISS — in the shade", "#a33b2e");
     SL.addFloater(g, 120, 262, "SEALED $30 SAFE", "#2e6b34");
   } else if (n === 2) { // Hunting + shade veil crossing full sun
     g = SL.newGame(5, save);

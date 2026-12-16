@@ -1,18 +1,31 @@
-// Vision cones clipped by planter cover; hot wardens burn terracotta.
+// Vision cones clipped by planter cover. Pale fill + a hard edge line so
+// overlapping cones stay readable instead of muddying into one wash;
+// hot wardens burn terracotta with a red edge.
 SL.drawCone = function (ctx, g, w) {
   const hot = w.suspicion >= 40;
-  ctx.fillStyle = hot ? SL.THEME.coneHot : SL.THEME.coneCalm;
-  ctx.beginPath();
-  ctx.moveTo(w.x, w.y);
-  const steps = 14;
+  const steps = 18;
+  const pts = [];
   for (let i = 0; i <= steps; i++) {
     const a = w.angle - w.coneHalf + (2 * w.coneHalf * i) / steps;
     const d = SL.coneReach(g.level, w, a, w.coneRange);
-    ctx.lineTo(w.x + Math.cos(a) * d, w.y + Math.sin(a) * d);
+    pts.push([w.x + Math.cos(a) * d, w.y + Math.sin(a) * d]);
   }
+  ctx.fillStyle = hot ? SL.THEME.coneHot : SL.THEME.coneCalm;
+  ctx.beginPath();
+  ctx.moveTo(w.x, w.y);
+  for (const pt of pts) ctx.lineTo(pt[0], pt[1]);
   ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = hot ? "rgba(163,59,46,0.55)" : "rgba(184,132,10,0.4)";
-  ctx.lineWidth = 1; ctx.stroke();
+  // Edge rays + arc: the boundary is the information, draw it bold.
+  ctx.strokeStyle = hot ? "rgba(163,59,46,0.9)" : "rgba(160,105,5,0.75)";
+  ctx.lineWidth = hot ? 2.6 : 2;
+  ctx.beginPath();
+  ctx.moveTo(w.x, w.y); ctx.lineTo(pts[0][0], pts[0][1]);
+  ctx.moveTo(w.x, w.y); ctx.lineTo(pts[steps][0], pts[steps][1]);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(pts[0][0], pts[0][1]);
+  for (const pt of pts) ctx.lineTo(pt[0], pt[1]);
+  ctx.stroke();
 };
 SL.drawPatrolDots = function (ctx, w) {
   ctx.fillStyle = "rgba(23,48,31,0.55)";
